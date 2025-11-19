@@ -57,6 +57,9 @@
                         ['icon' => 'fas fa-wallet', 'name' => 'Simpanan', 'route' => '/simpanan'],
                         ['icon' => 'fas fa-piggy-bank', 'name' => 'Jenis Simpanan', 'route' => '/jenis_simpanan'],
                         ['icon' => 'fas fa-receipt', 'name' => 'Angsuran', 'route' => '/angsuran'],
+                        ['icon' => 'fas fa-chart-bar', 'name' => 'Rekap Simpanan', 'route' => '/rekap_simpanan'],
+
+                      
                     ];
                 @endphp
 

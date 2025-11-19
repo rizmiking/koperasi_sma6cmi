@@ -77,16 +77,19 @@
                                     </td>
                                     <td class="px-4 py-4 whitespace-nowrap text-center text-sm font-medium">
                                         <div class="flex justify-center space-x-2">
+
+                                            <a href="{{ route('anggota.show', $anggota->id) }}" title="Detail"
+                                                class="text-koperasi-dark hover:text-koperasi-dark/80 p-1 rounded-full hover:bg-yellow-100 transition">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+
                                             <!-- Tombol Edit -->
                                             <a href="{{ route('anggota.edit', $anggota->id) }}" title="Edit"
                                                 class="text-blue-600 hover:text-blue-900 p-1 rounded-full hover:bg-blue-100 transition">
                                                 <i class="fas fa-edit"></i>
                                             </a>
 
-                                            <a href="{{ route('anggota.show', $anggota->id) }}" title="Detail"
-                                                class="text-koperasi-dark hover:text-koperasi-dark/80 p-1 rounded-full hover:bg-yellow-100 transition">
-                                                <i class="fas fa-eye"></i>
-                                            </a>
+
 
                                             <!-- Tombol Hapus (Gunakan form untuk request DELETE) -->
                                             <form action="{{ route('anggota.destroy', $anggota->id) }}" method="POST"
