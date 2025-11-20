@@ -7,6 +7,7 @@ use App\Http\Controllers\SimpananController;
 use App\Http\Controllers\RekapSimpananController;
 use App\Http\Controllers\PinjamanController;
 use App\Http\Controllers\JenisPinjamanController;
+use App\Http\Controllers\AngsuranController;
 
 Route::get('/', function () {
     return view('layouts.app');
@@ -34,5 +35,9 @@ Route::resource('pinjaman', PinjamanController::class)->parameters([
 
 Route::resource('jenis_pinjaman', JenisPinjamanController::class)->parameters([
     'jenis_pinjaman' => 'jenis_pinjaman',
+]);
+
+Route::resource('angsuran', AngsuranController::class)->parameters([
+    'angsuran' => 'angsuran',
 ]);
 

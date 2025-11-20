@@ -92,7 +92,7 @@
                     <div class="pb-4 border-gray-100">
                         <p class="text-xs font-medium uppercase text-gray-500 mb-1">Total Terbayar</p>
                         <p class="text-lg font-bold text-green-600">
-                            {{ 'Rp ' . number_format($angsuranTerbayar, 0, ',', '.') }}</p>
+                            {{ 'Rp ' . number_format($angsuran->total_bayar, 0, ',', '.') }}</p>
                     </div>
                     <div class="pb-4 border-gray-100">
                         <p class="text-xs font-medium uppercase text-gray-500 mb-1">Sisa Hutang</p>
@@ -152,7 +152,7 @@
                                     <td class="px-4 py-3 whitespace-nowrap text-sm">
                                         {{ \Carbon\Carbon::parse($angsuran->tanggal_bayar)->format('d M Y') }}</td>
                                     <td class="px-4 py-3 whitespace-nowrap text-sm text-right font-medium">
-                                        {{ 'Rp ' . number_format($angsuran->nominal, 0, ',', '.') }}</td>
+                                        {{ 'Rp ' . number_format($angsuran->total_bayar, 0, ',', '.') }}</td>
                                     <td class="px-4 py-3 whitespace-nowrap text-center text-sm">
                                         <span
                                             class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $angsuran->is_lunas ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
