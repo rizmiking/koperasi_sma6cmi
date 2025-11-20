@@ -18,7 +18,7 @@ return new class extends Migration
                   ->constrained('anggotas')
                   ->cascadeOnUpdate()
                   ->restrictOnDelete();
-            $table->foreignId('jenis_pinjamans_id')
+            $table->foreignId('jenis_pinjaman_id')
                   ->nullable()
                   ->constrained('jenis_pinjamans')
                   ->nullOnDelete();

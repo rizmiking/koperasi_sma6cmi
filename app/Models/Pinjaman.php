@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pinjaman extends Model
 {
+    protected $table = 'pinjamans';
+
     protected $fillable = [
         'no_pinjaman',
         'anggota_id',
@@ -25,7 +27,7 @@ class Pinjaman extends Model
 
     public function jenisPinjaman()
     {
-        return $this->belongsTo(JenisPinjaman::class);
+        return $this->belongsTo(JenisPinjaman::class, 'jenis_pinjaman_id');
     }
 
     public function angsurans()

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('jenis_pinjamans', function (Blueprint $table) {
              $table->id();
+             $table->string('kode', 10)->unique();
             $table->string('nama', 50);
             $table->decimal('bunga_flat', 5, 2)->nullable();
             $table->integer('lama_max')->nullable(); // bulan

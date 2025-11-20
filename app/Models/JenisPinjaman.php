@@ -6,7 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class JenisPinjaman extends Model
 {
-    protected $fillable = ['nama', 'bunga_flat', 'lama_max'];
+
+    protected $table = 'jenis_pinjamans';
+
+    protected $fillable = [
+        'kode',
+        'nama', 
+        'bunga_flat', 
+        'lama_max'
+    ];
 
     public function pinjamans()
     {

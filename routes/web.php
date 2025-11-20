@@ -5,6 +5,8 @@ use App\Http\Controllers\AnggotaController;
 use App\Http\Controllers\JenisSimpananController;
 use App\Http\Controllers\SimpananController;
 use App\Http\Controllers\RekapSimpananController;
+use App\Http\Controllers\PinjamanController;
+use App\Http\Controllers\JenisPinjamanController;
 
 Route::get('/', function () {
     return view('layouts.app');
@@ -24,4 +26,13 @@ Route::resource('simpanan', SimpananController::class)->parameters([
 
 Route::get('/rekap_simpanan', [RekapSimpananController::class, 'index'])
     ->name('rekap_simpanan.index');
+
+
+Route::resource('pinjaman', PinjamanController::class)->parameters([
+    'pinjaman' => 'pinjaman',
+]);
+
+Route::resource('jenis_pinjaman', JenisPinjamanController::class)->parameters([
+    'jenis_pinjaman' => 'jenis_pinjaman',
+]);
 
