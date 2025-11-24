@@ -8,6 +8,9 @@ use App\Http\Controllers\RekapSimpananController;
 use App\Http\Controllers\PinjamanController;
 use App\Http\Controllers\JenisPinjamanController;
 use App\Http\Controllers\AngsuranController;
+// routes/web.php
+use App\Http\Controllers\DashboardController;
+
 
 Route::get('/', function () {
     return view('layouts.app');
@@ -40,4 +43,9 @@ Route::resource('jenis_pinjaman', JenisPinjamanController::class)->parameters([
 Route::resource('angsuran', AngsuranController::class)->parameters([
     'angsuran' => 'angsuran',
 ]);
+
+
+
+Route::get('/', [DashboardController::class, 'index'])
+    ->name('dashboard.index'); 
 

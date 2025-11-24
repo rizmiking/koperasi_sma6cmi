@@ -95,8 +95,10 @@ Tambah Pinjaman Baru
                     <input type="number" name="bunga_persen" id="bunga_persen" 
                            value="{{ old('bunga_persen') }}"
                            required min="0" step="0.01"
-                           class="w-full pr-12 pl-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-koperasi-yellow focus:border-koperasi-yellow @error('bunga_persen') border-red-500 @enderror"
-                           placeholder="Contoh: 1.5">
+                           {{-- DIBUAT READONLY agar tidak bisa diubah --}}
+                           readonly 
+                           class="w-full pr-12 pl-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-gray-100 cursor-not-allowed focus:ring-koperasi-yellow focus:border-koperasi-yellow @error('bunga_persen') border-red-500 @enderror"
+                           placeholder="Diisi otomatis dari Jenis Pinjaman">
                     <span class="absolute right-0 top-0 mt-2 mr-3 text-lg font-bold text-gray-500">%</span>
                 </div>
                 @error('bunga_persen')
@@ -112,8 +114,10 @@ Tambah Pinjaman Baru
                 <input type="number" name="lama_cicilan" id="lama_cicilan" 
                        value="{{ old('lama_cicilan') }}"
                        required min="1" step="1"
-                       class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-koperasi-yellow focus:border-koperasi-yellow @error('lama_cicilan') border-red-500 @enderror"
-                       placeholder="Contoh: 12">
+                       {{-- DIBUAT READONLY agar tidak bisa diubah --}}
+                       readonly 
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-gray-100 cursor-not-allowed focus:ring-koperasi-yellow focus:border-koperasi-yellow @error('lama_cicilan') border-red-500 @enderror"
+                       placeholder="Diisi otomatis dari Jenis Pinjaman">
                 @error('lama_cicilan')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
@@ -124,13 +128,19 @@ Tambah Pinjaman Baru
                 <input type="number" name="angsuran_per_bulan" id="angsuran_per_bulan" 
                        value="{{ old('angsuran_per_bulan') }}"
                        required min="0" step="100"
-                       class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-koperasi-yellow focus:border-koperasi-yellow @error('angsuran_per_bulan') border-red-500 @enderror"
+                       {{-- DIBUAT READONLY DAN DISABLED. Gunakan hidden input untuk mengirim nilai. --}}
+                       readonly disabled 
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm bg-gray-100 cursor-not-allowed focus:ring-koperasi-yellow focus:border-koperasi-yellow @error('angsuran_per_bulan') border-red-500 @enderror"
                        placeholder="Diisi otomatis">
                 @error('angsuran_per_bulan')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
             </div>
         </div>
+        
+        {{-- HIDDEN INPUT: Nilai angsuran per bulan yang sebenarnya akan dikirim ke Controller --}}
+        <input type="hidden" name="angsuran_per_bulan" id="angsuran_per_bulan_hidden">
+
 
         <!-- Status -->
         <div>
@@ -168,7 +178,6 @@ Tambah Pinjaman Baru
 
 <script>
 // Data jenis pinjaman dari backend → JS (pakai JSON)
-// FIX: Menggunakan @json($jenisPinjamans) untuk menghindari syntax error
 const jenisPinjamans = @json($jenisPinjamans);
 
 document.addEventListener(&#39;DOMContentLoaded&#39;, function () {
@@ -177,6 +186,7 @@ document.addEventListener(&#39;DOMContentLoaded&#39;, function () {
     const inputLama     = document.getElementById(&#39;lama_cicilan&#39;);
     const inputPokok    = document.getElementById(&#39;pokok_pinjaman&#39;);
     const inputAngsuran = document.getElementById(&#39;angsuran_per_bulan&#39;);
+    const inputAngsuranHidden = document.getElementById(&#39;angsuran_per_bulan_hidden&#39;); // Input hidden
 
     // Fungsi utama untuk menghitung angsuran
     function hitungAngsuran() {
@@ -185,52 +195,59 @@ document.addEventListener(&#39;DOMContentLoaded&#39;, function () {
         const lama = parseInt(inputLama.value) || 0;
 
         if (pokok &gt; 0 &amp;&amp; bungaPersen &gt;= 0 &amp;&amp; lama &gt; 0) {
-            // Perhitungan Bunga Flat (sesuai standar Koperasi)
-            // Angsuran = (Pokok + Total Bunga) / Lama Cicilan
-            // Total Bunga = Pokok * (Bunga Persen / 100) * Lama Cicilan
-
+            // Perhitungan Bunga Flat: 
             const totalBunga = pokok * (bungaPersen / 100) * lama;
             const totalAngsuran = pokok + totalBunga;
             const angsuranPerBulan = totalAngsuran / lama;
             
-            // Isi field Angsuran Per Bulan (dibulatkan ke atas agar mudah)
-            inputAngsuran.value = Math.ceil(angsuranPerBulan); 
+            // Isi field Angsuran Per Bulan (dibulatkan ke atas/terdekat)
+            const finalAngsuran = Math.round(angsuranPerBulan);
+
+            inputAngsuran.value = finalAngsuran; 
+            inputAngsuranHidden.value = finalAngsuran; // Isi nilai ke hidden input
         } else {
             inputAngsuran.value = 0;
+            inputAngsuranHidden.value = 0; // Reset hidden input
         }
     }
 
     // Fungsi untuk mengisi Bunga dan Lama Cicilan berdasarkan Jenis Pinjaman
     function autoFillPinjamanDetails() {
         const selectedId = selectJenis.value;
-        // Cari objek jenis pinjaman yang cocok
         const jenis = jenisPinjamans.find(j =&gt; j.id == selectedId);
 
         if (jenis) {
-            // Mengisi Bunga dan Lama Cicilan
+            // Mengisi Bunga dan Lama Cicilan (READONLY)
             inputBunga.value = jenis.bunga_flat;
             inputLama.value = jenis.lama_max;
-        } 
+        } else {
+            // Kosongkan/Reset jika tidak ada yang dipilih
+            inputBunga.value = 0;
+            inputLama.value = 0;
+        }
         
-        // Hitung angsuran setelah nilai diisi
+        // Panggil hitungAngsuran setelah nilai diisi/diperbarui
         hitungAngsuran();
     }
 
     // --- Event Listeners ---
     selectJenis.addEventListener(&#39;change&#39;, autoFillPinjamanDetails);
     
-    // Input Pokok, Bunga, dan Lama harus memicu perhitungan
+    // Input Pokok harus memicu perhitungan
     inputPokok.addEventListener(&#39;input&#39;, hitungAngsuran);
-    inputBunga.addEventListener(&#39;input&#39;, hitungAngsuran);
-    inputLama.addEventListener(&#39;input&#39;, hitungAngsuran);
     
-    // Panggil saat load pertama kali (jika ada old value)
+    // Panggil autoFill saat load pertama kali untuk menginisialisasi Bunga/Lama
     if (selectJenis.value) {
         autoFillPinjamanDetails();
     } else {
-        // Pastikan perhitungan tetap berjalan jika user input manual
-        hitungAngsuran(); 
+        // Hitung jika user hanya mengisi Pokok Pinjaman tanpa memilih jenis pinjaman terlebih dahulu
+         hitungAngsuran();
     }
+    
+    // Tambahkan event listener untuk input bunga dan lama cicilan 
+    // Meskipun mereka readonly, ini memastikan perhitungan akan jalan jika form direload karena validasi gagal
+    inputBunga.addEventListener(&#39;input&#39;, hitungAngsuran);
+    inputLama.addEventListener(&#39;input&#39;, hitungAngsuran);
 });
 
 

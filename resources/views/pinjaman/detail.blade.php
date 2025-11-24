@@ -12,7 +12,7 @@
             </h2>
             <div class="flex space-x-3">
                 <!-- Tombol Tambah Angsuran (Contoh Aksi Terkait) -->
-                <a href="#"
+                <a href="{{ route('angsuran.create', ['pinjaman_id' => $pinjaman->id]) }}"
                     class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-sm text-white bg-green-600 hover:bg-green-700 transition duration-300">
                     <i class="fas fa-money-check-alt mr-2"></i>
                     Bayar Angsuran
@@ -36,13 +36,13 @@
                     'menunggak' => 'bg-red-600',
                 ][$status] ?? 'bg-gray-500';
 
-            // Hitung total hutang (Pokok + Bunga) dan Angsuran Terbayar (asumsi data tersedia)
+            // Hitung total hutang (Pokok + Bunga)
             $totalHutang =
                 $pinjaman->pokok_pinjaman +
                 (($pinjaman->pokok_pinjaman * $pinjaman->bunga_persen) / 100) * $pinjaman->lama_cicilan;
-            // Angsuran Terbayar dihitung dari relasi angsurans
-            // Di sini saya gunakan dummy data karena Angsuran Model hanya dummy
-            $angsuranTerbayar = $pinjaman->angsurans->sum('nominal') ?? 0;
+
+            // FIX: Menggunakan 'total_bayar' sebagai argumen untuk sum()
+            $angsuranTerbayar = $pinjaman->angsurans->sum('total_bayar') ?? 0;
             $sisaHutang = $totalHutang - $angsuranTerbayar;
         @endphp
 
@@ -92,7 +92,7 @@
                     <div class="pb-4 border-gray-100">
                         <p class="text-xs font-medium uppercase text-gray-500 mb-1">Total Terbayar</p>
                         <p class="text-lg font-bold text-green-600">
-                            {{ 'Rp ' . number_format($angsuran->total_bayar, 0, ',', '.') }}</p>
+                            {{ 'Rp ' . number_format($angsuranTerbayar, 0, ',', '.') }}</p>
                     </div>
                     <div class="pb-4 border-gray-100">
                         <p class="text-xs font-medium uppercase text-gray-500 mb-1">Sisa Hutang</p>
@@ -125,9 +125,11 @@
                 </p>
             </div>
 
+
         </div>
 
         <!-- Tabel Riwayat Angsuran (Dummy) -->
+
         <div class="mt-8">
             <h4 class="text-2xl font-bold text-gray-800 mb-4">Riwayat Angsuran (Total {{ $pinjaman->angsurans->count() }}
                 Kali)</h4>
@@ -151,6 +153,7 @@
                                 <tr>
                                     <td class="px-4 py-3 whitespace-nowrap text-sm">
                                         {{ \Carbon\Carbon::parse($angsuran->tanggal_bayar)->format('d M Y') }}</td>
+                                    {{-- FIX: Menggunakan total_bayar --}}
                                     <td class="px-4 py-3 whitespace-nowrap text-sm text-right font-medium">
                                         {{ 'Rp ' . number_format($angsuran->total_bayar, 0, ',', '.') }}</td>
                                     <td class="px-4 py-3 whitespace-nowrap text-center text-sm">
@@ -166,7 +169,6 @@
                 @endif
             </div>
         </div>
-
 
     </div>
 @endsection

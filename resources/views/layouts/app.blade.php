@@ -171,7 +171,7 @@
 
             <!-- Footer (Opsional) -->
             <footer class="p-4 border-t border-yellow-200 text-center text-sm text-gray-500 bg-white">
-                &copy; {{ date('Y') }} Koperasi SMA 6 Cimahi. 
+                &copy; {{ date('Y') }} Koperasi SMA 6 Cimahi.
             </footer>
 
         </div>
