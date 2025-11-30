@@ -28,6 +28,9 @@ Route::resource('simpanan', SimpananController::class)->parameters([
     'simpanan' => 'simpanan',
 ]);
 
+Route::get('/simpanan/{simpanan}/struk', [SimpananController::class, 'struk'])
+    ->name('simpanan.struk');
+
 Route::get('/rekap_simpanan', [RekapSimpananController::class, 'index'])
     ->name('rekap_simpanan.index');
 
@@ -44,8 +47,10 @@ Route::resource('angsuran', AngsuranController::class)->parameters([
     'angsuran' => 'angsuran',
 ]);
 
+Route::get('/angsuran/{angsuran}/struk', [AngsuranController::class, 'struk'])
+    ->name('angsuran.struk');
+
 
 
 Route::get('/', [DashboardController::class, 'index'])
-    ->name('dashboard.index'); 
-
+    ->name('dashboard.index');

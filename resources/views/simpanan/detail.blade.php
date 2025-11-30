@@ -11,6 +11,14 @@
                 Detail Transaksi Simpanan
             </h2>
             <div class="flex space-x-3">
+                {{-- Tombol Struk --}}
+                @if ($simpanan->id)
+                    <a href="{{ route('simpanan.struk', $simpanan->id) }}" title="Cetak Struk"
+                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        <i class="fas fa-print mr-2"></i>
+                        Print Struk
+                    </a>
+                @endif
                 <!-- Tombol Edit -->
                 <a href="{{ route('simpanan.edit', $simpanan->id) }}"
                     class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">

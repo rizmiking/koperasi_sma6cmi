@@ -33,8 +33,8 @@ class AngsuranController extends Controller
         $angsurans = $query->paginate(10);
 
         $daftarPinjaman = Pinjaman::with('anggota')
-        ->orderBy('no_pinjaman')
-        ->get();
+            ->orderBy('no_pinjaman')
+            ->get();
 
         return view('angsuran.index', compact('angsurans', 'pinjamanTerfilter', 'daftarPinjaman'));
     }
@@ -145,6 +145,35 @@ class AngsuranController extends Controller
             ->route('angsuran.index', ['pinjaman_id' => $validated['pinjaman_id']])
             ->with('success', 'Data angsuran berhasil diperbarui.');
     }
+
+    public function struk(Angsuran $angsuran)
+    {
+        $angsuran->load(['pinjaman.anggota']);
+
+        // mapping ke “$transaksi” & “$pinjaman” biar sesuai dengan Blade
+        $transaksi = (object) [
+            'tanggal'           => $angsuran->tanggal_bayar,
+            'cicilan_ke'        => $angsuran->cicilan_ke,
+            'angsuran_pinjaman' => $angsuran->angsuran_pokok,
+            'jasa'              => $angsuran->angsuran_jasa,
+            'simpanan_lalu'     => 0,               // isi dari logikamu
+            'simpanan_sekarang' => 0,               // isi dari logikamu
+            'simpanan_pokok'    => 0,
+            'simpanan_wajib'    => 0,
+            'simpanan_sukarela' => 0,
+            'total_bayar'       => $angsuran->total_bayar,
+        ];
+
+        $pinjaman = (object) [
+            'pokok_pinjaman' => $angsuran->pinjaman->pokok_pinjaman ?? 0,
+            'sisa_pinjaman'  => $angsuran->pinjaman->sisa_pinjaman ?? 0, // kalau ada field
+        ];
+
+        $anggota = $angsuran->pinjaman->anggota;
+
+        return view('angsuran.struk', compact('transaksi', 'pinjaman', 'anggota'));
+    }
+
 
     /**
      * Hapus angsuran.

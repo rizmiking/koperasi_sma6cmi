@@ -101,6 +101,29 @@ class SimpananController extends Controller
             ->with('success', 'Transaksi simpanan berhasil diperbarui.');
     }
 
+    public function struk(Simpanan $simpanan)
+    {
+        // ambil relasi anggota + jenis_simpanan
+        $simpanan->load(['anggota', 'jenisSimpanan']);
+
+        $anggota = $simpanan->anggota;
+
+        // contoh hitung saldo sebelumnya (opsional, boleh dihapus kalau belum perlu)
+        // di sini: total nominal simpanan anggota sebelum tanggal transaksi ini
+        $saldoLalu = Simpanan::where('anggota_id', $simpanan->anggota_id)
+            ->where('tanggal', '<', $simpanan->tanggal)
+            ->sum('nominal');
+
+        $saldoSekarang = $saldoLalu + $simpanan->nominal;
+
+        return view('simpanan.struk', compact(
+            'simpanan',
+            'anggota',
+            'saldoLalu',
+            'saldoSekarang'
+        ));
+    }
+
     /**
      * Hapus transaksi simpanan.
      */
