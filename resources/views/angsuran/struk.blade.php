@@ -77,7 +77,7 @@
             {{-- Logo --}}
             <td rowspan="4" style="width: 80px; text-align:center;">
                 {{-- kalau ada logo, pakai asset() --}}
-                {{-- <img src="{{ asset('images/logo-koperasi.png') }}" alt="Logo" style="max-width:70px;"> --}}
+                <img src="{{ asset('images/logo-kopersi.jpg') }}" alt="Logo" style="max-width:70px;">
                 LOGO
             </td>
             <td colspan="4" class="text-center title">
